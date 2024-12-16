@@ -26,6 +26,19 @@ To get your cluster up and running, follow these key steps:
 2. **Install Dependencies**: Ensure you have [Vagrant](https://www.vagrantup.com/) and [VirtualBox](https://www.virtualbox.org/) or [Parallels](parallels.com) installed.
 
 3. **Configure Parameters**: Modify the `config.json` file to suit your needs, such as specifying the Kubernetes version or the number of control/worker nodes.
+    Sample `config.json`:
+```
+{
+  "kube_version": "v1.30.5",
+  "control_nodes": 1,
+  "worker_nodes": 1,
+  "ram_size": 2048,
+  "cpu_count" : 2,
+  "pub_net": "192.168.56",
+  "node_name": "knode",
+  "kubespray_version": "v2.26.0"
+}
+```
 
 4. **Run the Setup Script**: Execute the setup script to create and provision your cluster:
    ```bash
