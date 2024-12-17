@@ -44,3 +44,17 @@
 ## To delete a backup:
 
 	velero delete backup 2024-12-17-14-13-23.backup
+
+## To restore a backup:
+        
+        velero restore create --from-backup 2024-12-17-15-48-03.backup
+
+## To check progress of restore:
+
+Describe the backup:
+
+        velero restore describe 2024-12-17-15-48-03.backup-20241217155111
+
+or check the logs for restore:
+
+        velero restore logs 2024-12-17-15-48-03.backup-20241217155111
