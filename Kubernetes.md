@@ -76,3 +76,31 @@ Run the Cilium status command to confirm that Cilium is properly installed and f
 ### manually run cronjob
 
 	kubectl create job --from=cronjob/velero-cleanup velero-cleanup-manual
+
+## Taints:
+
+To list all the taints on nodes:
+
+    kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints[*].key
+
+To remove a taint from a node:
+
+    kubectl taint nodes master-node node-role.kubernetes.io/master-
+
+## Namespaces:
+
+To force delete of namespace "cadvisor":
+
+1. kubectl get namespace cadvisor -o json > tempfile.json
+
+2. edit tempfile.json to remove everything from the "finalizers" array.
+
+3. kubectl replace --raw "/api/v1/namespaces/cadvisor/finalize" -f ./tempfile.json
+
+4. verify that namespace has gone with kubectl get ns
+
+## Force Delete Stuck Pods
+
+Since kubectl delete is usually not effective without a namespace, try force-deleting each pod by specifying --grace-period=0 and --force. This bypasses any waiting period and removes the pods immediately:
+
+        kubectl delete pod sonarqube-d5d7d8fc5-52djk -n sonarqube --grace-period=0 --force
