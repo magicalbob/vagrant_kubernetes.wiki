@@ -9,7 +9,7 @@ The Vagrant Kubernetes project allows you to easily create a cluster of Vagrant 
 ### Key Features
 
 - **Easy Setup**: With our main script, `Vagrant_Kubernetes_Setup.sh`, effortlessly provision and manage your Kubernetes cluster.
-- **Multiple Configuration Options**: Customize the setup according to your needs via `config.json`.
+[- **Multiple Configuration Options**: Customize the setup according to your needs via `config.json`.](https://github.com/magicalbob/vagrant_kubernetes/blob/main/config.json)
 - **Support for Different Architectures**: Automatically selects the appropriate Ubuntu base image based on your system architecture (ARM64 or x86).
 - **Provisioning Scripts**: Installs essential tools and libraries on Vagrant nodes automatically.
   
