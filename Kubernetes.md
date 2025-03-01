@@ -99,7 +99,19 @@ To force delete of namespace "cadvisor":
 
 4. verify that namespace has gone with kubectl get ns
 
-## Force Delete Stuck Pods
+## Pods
+
+### Restarting a pod
+
+Could just detele the pod:
+
+    kubectl delete pod/sonarqube-659567f49d-xsrw2 -n sonarqube 
+
+Or restart the rollout:
+
+    kubectl rollout restart -n sonarqube deployment sonarqube 
+
+### Force Delete Stuck Pods
 
 Since kubectl delete is usually not effective without a namespace, try force-deleting each pod by specifying --grace-period=0 and --force. This bypasses any waiting period and removes the pods immediately:
 
