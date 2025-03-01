@@ -87,6 +87,14 @@ To remove a taint from a node:
 
     kubectl taint nodes master-node node-role.kubernetes.io/master-
 
+## Cluster
+
+### View All API Resources Available in Your Cluster
+
+    kubectl api-resources
+
+Lists all Kubernetes objects, including CRDs, services, and secrets.
+
 ## Namespaces:
 
 To force delete of namespace "cadvisor":
@@ -133,3 +141,9 @@ Could configure namespace to use to reduce repetition
     kubectl run debug-pod --rm -it --image=busybox -- /bin/sh
 
 Launches a temporary debugging pod that auto-deletes when you exit.
+
+### Get Real-Time Resource Usage of Pods
+
+   kubectl top pod -n <namespace>
+
+Displays CPU & memory usage of all running pods in a namespace.
