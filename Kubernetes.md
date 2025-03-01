@@ -128,4 +128,8 @@ Could configure namespace to use to reduce repetition
     kubectl config set-context --current --namespace=sonarqube
     kubectl exec -it -n $(kubectl get pods -o=jsonpath='{.items[0].metadata.name}') -- /bin/sh
 
+### Running a pod for debugging
 
+    kubectl run debug-pod --rm -it --image=busybox -- /bin/sh
+
+Launches a temporary debugging pod that auto-deletes when you exit.
