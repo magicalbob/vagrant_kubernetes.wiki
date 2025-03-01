@@ -115,4 +115,17 @@ Or restart the rollout:
 
 Since kubectl delete is usually not effective without a namespace, try force-deleting each pod by specifying --grace-period=0 and --force. This bypasses any waiting period and removes the pods immediately:
 
-        kubectl delete pod sonarqube-d5d7d8fc5-52djk -n sonarqube --grace-period=0 --force
+    kubectl delete pod sonarqube-d5d7d8fc5-52djk -n sonarqube --grace-period=0 --force
+
+### Executing shell on pod
+
+To execute shell on 1st pod in explicitly named pod
+
+    kubectl exec -it -n sonarqube $(kubectl get pods -n sonarqube -o=jsonpath='{.items[0].metadata.name}') -- /bin/sh
+
+Could configure namespace to use to reduce repetition
+
+    kubectl config set-context --current --namespace=sonarqube
+    kubectl exec -it -n $(kubectl get pods -o=jsonpath='{.items[0].metadata.name}') -- /bin/sh
+
+
