@@ -95,6 +95,10 @@ To remove a taint from a node:
 
 Lists all Kubernetes objects, including CRDs, services, and secrets.
 
+### Generate command to join a cluster
+
+    kubeadm token create --print-join-command
+
 ## Namespaces:
 
 To force delete of namespace "cadvisor":
