@@ -95,9 +95,13 @@ To remove a taint from a node:
 
 Lists all Kubernetes objects, including CRDs, services, and secrets.
 
+### Reset kube on a node
+
+    sudo kubeadm reset -f
+
 ### Generate command to join a cluster
 
-    kubeadm token create --print-join-command
+    sudo kubeadm token create --print-join-command
 
 ## Namespaces:
 
