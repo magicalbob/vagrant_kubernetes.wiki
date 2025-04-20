@@ -115,6 +115,48 @@ To force delete of namespace "cadvisor":
 
 4. verify that namespace has gone with kubectl get ns
 
+### Automated namespace deletion script
+
+```bash
+#!/bin/bash
+
+# Check if namespace name is provided
+if [ -z "$1" ]; then
+  echo "Please provide a namespace name"
+  echo "Usage: $0 <namespace-name>"
+  exit 1
+fi
+
+NAMESPACE=$1
+
+# Check if the namespace exists
+if ! kubectl get namespace "$NAMESPACE" &> /dev/null; then
+  echo "Namespace $NAMESPACE does not exist"
+  exit 1
+fi
+
+echo "Removing finalizers from namespace $NAMESPACE..."
+
+# Get the namespace definition, remove finalizers, and apply
+kubectl get namespace "$NAMESPACE" -o json | jq '.spec.finalizers = []' | kubectl replace --raw "/api/v1/namespaces/$NAMESPACE/finalize" -f -
+
+# Verify that the namespace is gone
+if ! kubectl get namespace "$NAMESPACE" &> /dev/null; then
+  echo "Namespace $NAMESPACE successfully removed"
+else
+  echo "Namespace $NAMESPACE still exists"
+  exit 1
+fi
+```
+
+To use this script:
+
+1. Save it to a file, for example, `delete-namespace.sh`
+2. Make it executable with `chmod +x delete-namespace.sh`
+3. Run it with `./delete-namespace.sh cadvisor` (or whatever namespace you want to delete)
+
+The script requires `jq` to be installed for JSON manipulation.
+
 ## Pods
 
 ### Restarting a pod
